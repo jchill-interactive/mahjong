@@ -13,7 +13,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BYYePDfu.js"></script>
+  <script type="module" crossorigin src="./assets/index-D_uYa54u.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-ByvQya-f.css">
 </head>
 <body>
@@ -22,5 +22,13 @@
 <div id="live" class="sr" aria-live="polite"></div>
 <noscript>Mahjong Serenity Arcade needs JavaScript to run.</noscript>
 <script>if(location.protocol==='file:'&&!window.MSA_INLINE)setTimeout(function(){if(!window.MSA_READY)document.getElementById('ui').innerHTML='<p style="padding:12vh 8vw;font:22px/1.5 Georgia,serif;text-align:center">This copy is for a website. To play from your computer, open <b>Play-Mahjong-Serenity.html</b> instead.</p>'},1500)</script>
+<script>
+// Plain script, so it still runs where the game itself cannot start.
+(function(){
+  function say(why){if(window.MSA_READY)return;var u=document.getElementById('ui');u.innerHTML='<div style="padding:12vh 8vw;font:22px/1.5 Georgia,serif;text-align:center;color:#fff3d6;background:#06262b;min-height:100vh;box-sizing:border-box"><p>The game could not start on this device.</p><p>Please check the internet connection and try again. An older phone or tablet may need a software update.</p><p><button style="font:inherit;padding:12px 28px" onclick="location.reload()">Try again</button></p><p style="font-size:16px" id="why"></p></div>';document.getElementById('why').textContent='What went wrong: '+why}
+  addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say('part of the game did not download');else if(e.message)say(e.message)},true);
+  if(location.protocol!=='file:')setTimeout(function(){say('the game took too long to load')},45000);
+})();
+</script>
 </body>
 </html>
